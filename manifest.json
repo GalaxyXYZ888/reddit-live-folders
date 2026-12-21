@@ -25,6 +25,14 @@
     "https://www.reddit.com/*",
     "https://old.reddit.com/*"
   ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Reddit Live Folders: check your login",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
   "background": {
     "scripts": ["feed.js", "background.js"]
   }

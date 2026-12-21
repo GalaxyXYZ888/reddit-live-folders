@@ -9,9 +9,17 @@ const MINUTE = 60 * 1000;
 const MIN_INTERVAL = 30 * MINUTE; // Repeat requests inside this reuse the last feed.
 const BACKOFF = 6 * 60 * MINUTE; // Leave Reddit alone this long after a refusal.
 
+const CHECK_PAGE = "https://old.reddit.com/r/zen_browser/new/";
+
 const pending = new Map(); // requestId -> subreddit
 const lastFeeds = new Map(); // subreddit -> { rss, time }
 let blockedUntil = 0;
+
+function pauseIfRefused(statusCode) {
+  if (statusCode === 403 || statusCode === 429) {
+    blockedUntil = Date.now() + BACKOFF;
+  }
+}
 
 /** Swaps the response body for whatever `transform` returns. */
 function replaceBody(requestId, transform) {
@@ -62,9 +70,7 @@ function onListingResponse({ requestId, statusCode }) {
   }
 
   if (statusCode !== 200) {
-    if (statusCode === 403 || statusCode === 429) {
-      blockedUntil = Date.now() + BACKOFF;
-    }
+    pauseIfRefused(statusCode);
     // A redirect here is almost always the login page.
     console.warn(
       `Reddit Live Folders: r/${subreddit} answered ${statusCode}. ` +
@@ -85,6 +91,36 @@ function onListingResponse({ requestId, statusCode }) {
   return {};
 }
 
+/** For the popup: loads the kind of page the feeds use and reports what came back. */
+async function checkLogin() {
+  if (Date.now() < blockedUntil) {
+    return { state: "paused", until: blockedUntil };
+  }
+  try {
+    const response = await fetch(CHECK_PAGE, {
+      cache: "no-store",
+      credentials: "include",
+      signal: AbortSignal.timeout(15000),
+    });
+    const { hostname, pathname } = new URL(response.url);
+    if (/^\/login\/?$/.test(pathname)) {
+      return { state: "loggedOut" };
+    }
+    pauseIfRefused(response.status);
+    if (Date.now() < blockedUntil) {
+      return { state: "paused", until: blockedUntil };
+    }
+    const html = await response.text();
+    if (!response.ok || hostname !== "old.reddit.com" || !parseListing(html).length) {
+      return { state: "unavailable" };
+    }
+    return { state: "ok", user: parseUser(html) };
+  } catch (error) {
+    console.warn("Reddit Live Folders:", error);
+    return { state: "offline" };
+  }
+}
+
 const forget = ({ requestId }) => pending.delete(requestId);
 const feeds = { urls: ["https://www.reddit.com/r/*"] };
 const listings = { urls: ["https://old.reddit.com/r/*"] };
@@ -95,3 +131,5 @@ browser.webRequest.onCompleted.addListener(forget, listings);
 browser.webRequest.onErrorOccurred.addListener(forget, {
   urls: ["https://www.reddit.com/*", "https://old.reddit.com/*"],
 });
+
+browser.runtime.onMessage.addListener(message => (message === "checkLogin" ? checkLogin() : undefined));

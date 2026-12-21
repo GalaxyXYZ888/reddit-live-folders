@@ -10,17 +10,19 @@ When Zen asks for the feed, the extension sends that request to
 way back. Zen attaches your own Reddit login to it. There is no server, no API
 key, and nothing is saved to disk.
 
+Click the extension's icon to check that you're logged in to Reddit and that old
+Reddit opens for you. If you aren't, there's a button to log in.
+
 Not affiliated with Reddit or Zen.
 
 ## Install
 
-1. Log in to Reddit and check that
-   [old.reddit.com/r/zen_browser/new/](https://old.reddit.com/r/zen_browser/new/) opens.
-   The extension can't work without it.
-2. Download the latest `.xpi` from the
+1. Download the latest `.xpi` from the
    [Releases page](https://github.com/GalaxyXYZ888/reddit-live-folders/releases/latest).
-3. Open it in Zen (click the download, or drag it into a Zen window) and click **Add**
-   when prompted. It's signed and permanent, nothing else to do.
+2. Open it in Zen (click the download, or drag it into a Zen window) and click **Add**
+   when prompted. It's signed and permanent.
+3. Click its icon to check your Reddit login. Zen puts new icons in the extensions
+   menu, where you can pin it to the toolbar.
 
 ## Adding a subreddit
 
@@ -30,12 +32,14 @@ Not affiliated with Reddit or Zen.
    subreddit, and keeps the load on Reddit low.
 
 If the folder's workspace uses a container, log in to Reddit in that container.
+The icon's check only covers the default one.
 
 ## When something goes wrong
 
 Zen shows an error on the folder and keeps the tabs it already has. The usual
-cause is being logged out, so open the old Reddit link above first. The exact
-reason is in the Browser Console (Ctrl+Shift+J).
+cause is being logged out, so click the extension's icon first. After logging in,
+right-click the folder and refresh it. The exact reason is in the Browser Console
+(Ctrl+Shift+J).
 
 After Reddit refuses a request (403 or 429), the extension leaves it alone for 6
 hours, or until Zen restarts.
@@ -71,5 +75,6 @@ release.
 
 - `manifest.json`: extension manifest (MV2, for blocking `webRequest`)
 - `icons/`: extension icon
-- `background.js`: catches Zen's feed requests, redirects them to old Reddit, swaps the response, handles the 30-minute reuse and the pause after a refusal
+- `background.js`: catches Zen's feed requests, redirects them to old Reddit, swaps the response, handles the 30-minute reuse and the pause after a refusal. Also does the login check
+- `popup.html`/`popup.js`: shows the login check, with a button to log in
 - `feed.js`: reads the posts out of the old Reddit page and builds the RSS. If Reddit changes its markup, fix the selectors in `parseListing`

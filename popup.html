@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Reddit Live Folders</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: #202124;
+        --muted: #5f6368;
+        --background: #fff;
+        --accent: #c2410c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #e8eaed;
+          --muted: #9aa0a6;
+          --background: #202124;
+          --accent: #ff9566;
+        }
+      }
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 14px;
+        font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 13px;
+        color: var(--text);
+        background: var(--background);
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 12px;
+      }
+      .status-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: 0 0 auto;
+        background: #9aa0a6;
+      }
+      .dot.ok {
+        background: #34a853;
+      }
+      .dot.problem {
+        background: #ea4335;
+      }
+      #note {
+        margin-top: 4px;
+        color: var(--muted);
+        line-height: 1.4;
+        font-size: 12px;
+      }
+      #action {
+        width: 100%;
+        margin-top: 10px;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--accent);
+        background: transparent;
+        color: var(--accent);
+        font: inherit;
+        cursor: pointer;
+      }
+      #version {
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Reddit Live Folders</h1>
+    <div role="status">
+      <div class="status-line">
+        <span class="dot" id="dot"></span>
+        <span id="status">Checking your Reddit login…</span>
+      </div>
+      <div id="note"></div>
+    </div>
+    <button id="action" hidden></button>
+    <div id="version"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

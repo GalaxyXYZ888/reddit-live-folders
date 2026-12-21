@@ -6,19 +6,25 @@ data from it.
 
 ## What it accesses
 
-It asks for access to `www.reddit.com` and `old.reddit.com`, and only acts on
-requests the browser itself makes for a subreddit feed
-(`https://www.reddit.com/r/<subreddit>/.rss`). It sends those to the same
-subreddit's page on old Reddit and reads the post titles, links and dates from
-the answer. Pages you open in tabs are left alone.
+It asks for access to `www.reddit.com` and `old.reddit.com`, and uses it for two
+things:
 
-The browser attaches your Reddit cookies to that request, as it does for any
+- When the browser itself requests a subreddit feed
+  (`https://www.reddit.com/r/<subreddit>/.rss`), it sends that request to the
+  same subreddit's page on old Reddit and reads the post titles, links and dates
+  from the answer.
+- When you click its icon, it loads one old Reddit page to see whether you're
+  logged in, and shows your username from that page.
+
+Pages you open in tabs are left alone.
+
+The browser attaches your Reddit cookies to those requests, as it does for any
 Reddit page. The extension never reads your cookies or your login.
 
 ## What it stores
 
 Nothing on disk. The last feed for each subreddit is kept in memory for reuse
-and is gone when the browser closes. Zen itself saves the tabs in your Live
+and is gone when the browser closes. Your username is only shown, never kept. Zen itself saves the tabs in your Live
 Folders.
 
 ## Where data goes

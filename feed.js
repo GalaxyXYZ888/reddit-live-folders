@@ -23,6 +23,12 @@ function parseListing(html) {
   return posts;
 }
 
+/** The username in the page header, or undefined when it isn't there. */
+function parseUser(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return doc.querySelector('#header .user > a[href*="/user/"]')?.textContent.trim();
+}
+
 /** Builds an RSS 2.0 document. The DOM does the escaping. */
 function buildRss(subreddit, posts) {
   const doc = document.implementation.createDocument(null, "rss");
