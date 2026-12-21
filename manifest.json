@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Reddit Live Folders",
+  "version": "1.0.0",
+  "description": "Makes reddit.com/r/<subreddit>/.rss work again in Zen Live Folders, using your own old Reddit login.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "reddit-live-folders@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "https://www.reddit.com/*",
+    "https://old.reddit.com/*"
+  ],
+  "background": {
+    "scripts": ["feed.js", "background.js"]
+  }
+}
